@@ -3,13 +3,12 @@ import { config } from './config';
 export { config } from './config';
 export type { Config } from './config';
 
-/** Базові утиліти з явними типами */
-export function add(a: number, b: number): number {
-  return a + b;
+export function add(values: number[]): number {
+  return values.reduce((total, value) => total + value, 0);
 }
 
-export function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
+export function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 export type NumberFormatOptions = {
