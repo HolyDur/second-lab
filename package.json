@@ -1,6 +1,6 @@
 {
   "name": "second-lab",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "description": "TypeScript utility library demonstrating semantic versioning, types, generics, and configuration.",
   "homepage": "https://github.com/HolyDur/second-lab#readme",
   "bugs": {
