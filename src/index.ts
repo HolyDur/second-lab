@@ -20,3 +20,20 @@ export function formatNumber(value: number, options?: NumberFormatOptions): stri
   const precision = options?.precision ?? Number(process.env.APP_PRECISION ?? 2);
   return value.toFixed(precision);
 }
+
+export interface User {
+  id: number;
+  name: string;
+}
+
+export function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {
+  return items.reduce(
+    (groups, item) => {
+      const group = String(item[key]);
+      groups[group] = groups[group] ?? [];
+      groups[group].push(item);
+      return groups;
+    },
+    {} as Record<string, T[]>,
+  );
+}
