@@ -1,6 +1,7 @@
-import * as dotenv from 'dotenv';
+import { config } from './config';
 
-dotenv.config();
+export { config } from './config';
+export type { Config } from './config';
 
 /** Базові утиліти з явними типами */
 export function add(a: number, b: number): number {
@@ -17,7 +18,7 @@ export type NumberFormatOptions = {
 };
 
 export function formatNumber(value: number, options?: NumberFormatOptions): string {
-  const precision = options?.precision ?? Number(process.env.APP_PRECISION ?? 2);
+  const precision = options?.precision ?? config.APP_PRECISION;
   return value.toFixed(precision);
 }
 
@@ -36,4 +37,26 @@ export function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {
     },
     {} as Record<string, T[]>,
   );
+}
+
+export type LogLevel = 'silent' | 'info' | 'debug';
+
+export class Logger {
+  private level: LogLevel;
+
+  constructor(level: LogLevel) {
+    this.level = level;
+  }
+
+  info(message: string): void {
+    if (this.level !== 'silent') {
+      console.log('[INFO]', message);
+    }
+  }
+
+  debug(message: string): void {
+    if (this.level === 'debug') {
+      console.log('[DEBUG]', message);
+    }
+  }
 }

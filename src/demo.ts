@@ -1,9 +1,10 @@
-import { add, capitalize, formatNumber, groupBy, type User } from './index';
+import { add, capitalize, formatNumber, groupBy, Logger, type LogLevel, type User } from './index';
+import { config } from './config';
 
 console.log('sum(typed):', add(2, 3));
 console.log('capitalize(typed):', capitalize('hello'));
 
-console.log('format(ok):', formatNumber(123.456, { precision: 2 }));
+console.log('format(ok):', formatNumber(123.456));
 
 const users: User[] = [
   { id: 1, name: 'Alice' },
@@ -11,3 +12,9 @@ const users: User[] = [
 ];
 
 console.log('group ok:', groupBy(users, 'name'));
+
+const logLevel: LogLevel = config.LOG_LEVEL;
+const logger = new Logger(logLevel);
+
+logger.info('Application started');
+logger.debug('Extra debug info');
